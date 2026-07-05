@@ -1,18 +1,18 @@
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
+require("dotenv").config();
 
 const connectDB = require("./config/db");
 
-// Import Routes
 const authRoutes = require("./routes/authRoutes");
+const bookRoutes = require("./routes/bookRoutes");
+const cartRoutes = require("./routes/cartRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
-dotenv.config();
+const app = express();
 
 // Connect Database
 connectDB();
-
-const app = express();
 
 // Middleware
 app.use(cors());
@@ -20,11 +20,9 @@ app.use(express.json());
 
 // Routes
 app.use("/api/auth", authRoutes);
-
-// Test Route
-app.get("/", (req, res) => {
-  res.send("BookStore API is Running...");
-});
+app.use("/api/books", bookRoutes);
+app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 
 const PORT = process.env.PORT || 5000;
 
