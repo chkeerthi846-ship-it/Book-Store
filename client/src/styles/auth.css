@@ -1,0 +1,68 @@
+body{
+    background:linear-gradient(135deg,#eef4ff,#dcecff);
+}
+
+.page-bg{
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.page-bg::before{
+    content:"📚 📖 📘 📕 📙 📚 📗";
+    position:absolute;
+    top:5%;
+    left:-20%;
+    font-size:45px;
+    opacity:.08;
+    animation:floatBooks 22s linear infinite;
+}
+
+.page-bg::after{
+    content:"📕 📘 📖 📙 📚";
+    position:absolute;
+    bottom:10%;
+    right:-20%;
+    font-size:45px;
+    opacity:.08;
+    animation:floatBooks2 18s linear infinite;
+}
+
+@keyframes floatBooks{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(150vw);
+    }
+}
+
+@keyframes floatBooks2{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-150vw);
+    }
+}
+
+.glass-card{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    padding:35px;
+}
+
+.page-title{
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.form-control{
+    border-radius:10px;
+}
+
+.btn{
+    border-radius:10px;
+}

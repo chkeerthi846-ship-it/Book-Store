@@ -1,211 +1,390 @@
 import { Link } from "react-router-dom";
 
 function Home() {
-  return (
-    <div>
+  const categories = [
+    "C Programming",
+    "Python",
+    "Java",
+    "Data Structures",
+    "DBMS",
+    "DMDW",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Deep Learning",
+    "Prompt Engineering",
+    "IoT",
+    "Robotics",
+  ];
 
-      {/* Hero Banner */}
-      <div
-        className="text-white text-center rounded shadow"
+  const testimonials = [
+    {
+      name: "Rahul Kumar",
+      image: "https://randomuser.me/api/portraits/men/32.jpg",
+      review:
+        "Best website for Engineering books. Easy ordering and fast delivery.",
+    },
+    {
+      name: "Priya Sharma",
+      image: "https://randomuser.me/api/portraits/women/45.jpg",
+      review:
+        "Found every Computer Science book I needed. Highly recommended!",
+    },
+    {
+      name: "Arjun Reddy",
+      image: "https://randomuser.me/api/portraits/men/54.jpg",
+      review:
+        "Excellent collection of AI, ML and Programming books.",
+    },
+  ];
+
+  return (
+    <div
+      style={{
+        background: "#eef5ff",
+        overflow: "hidden",
+      }}
+    >
+
+      {/* HERO */}
+
+      <section
+        className="container-fluid px-0"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600')",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          padding: "120px 20px",
+          height: "560px",
+          position: "relative",
         }}
       >
+
         <div
           style={{
-            backgroundColor: "rgba(0,0,0,0.6)",
-            padding: "40px",
-            borderRadius: "10px",
+            background: "rgba(0,0,0,.60)",
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
           }}
         >
-          <h1 className="display-3 fw-bold">
-            📚 Welcome to Online Book Store
-          </h1>
 
-          <p className="lead mt-3">
-            Discover the best Engineering, Programming,
-            Artificial Intelligence, Machine Learning,
-            Robotics and Computer Science Books.
-          </p>
+          <div className="text-center text-white">
 
-          <Link
-            to="/books"
-            className="btn btn-warning btn-lg mt-3"
-          >
-            📖 Explore Books
-          </Link>
-        </div>
-      </div>
+            <h1
+              className="display-3 fw-bold"
+              style={{
+                textShadow: "2px 2px 10px black",
+              }}
+            >
+              📚 Online Book Store
+            </h1>
 
-      {/* Statistics */}
+            <p
+              className="lead mt-4"
+              style={{
+                maxWidth: "900px",
+                margin: "auto",
+                fontSize: "23px",
+              }}
+            >
+              Discover Programming, AI, ML, Robotics,
+              IoT, Data Science and Engineering Books
+              all in one place.
+            </p>
 
-      <div className="row text-center mt-5">
+            <Link
+              to="/books"
+              className="btn btn-warning btn-lg mt-4 px-5"
+            >
+              Explore Books
+            </Link>
 
-        <div className="col-md-3 mb-3">
-          <div className="card shadow p-4">
-            <h1>📚</h1>
-            <h2>100+</h2>
-            <p>Books</p>
           </div>
-        </div>
 
-        <div className="col-md-3 mb-3">
-          <div className="card shadow p-4">
-            <h1>👨‍🎓</h1>
-            <h2>1000+</h2>
-            <p>Students</p>
-          </div>
         </div>
 
-        <div className="col-md-3 mb-3">
-          <div className="card shadow p-4">
-            <h1>⭐</h1>
-            <h2>4.9</h2>
-            <p>Rating</p>
-          </div>
-        </div>
+      </section>
 
-        <div className="col-md-3 mb-3">
-          <div className="card shadow p-4">
-            <h1>🚀</h1>
-            <h2>24×7</h2>
-            <p>Support</p>
+      {/* STATS */}
+
+      <div className="container py-5">
+
+        <div className="row text-center">
+
+          <div className="col-md-3 mb-4">
+
+            <div className="card shadow border-0 h-100 p-4">
+
+              <h1>📚</h1>
+
+              <h2 className="fw-bold text-primary">
+                100+
+              </h2>
+
+              <p>Books Available</p>
+
+            </div>
+
           </div>
+
+          <div className="col-md-3 mb-4">
+
+            <div className="card shadow border-0 h-100 p-4">
+
+              <h1>👨‍🎓</h1>
+
+              <h2 className="fw-bold text-success">
+                1000+
+              </h2>
+
+              <p>Students</p>
+
+            </div>
+
+          </div>
+
+          <div className="col-md-3 mb-4">
+
+            <div className="card shadow border-0 h-100 p-4">
+
+              <h1>⭐</h1>
+
+              <h2 className="fw-bold text-warning">
+                4.9
+              </h2>
+
+              <p>Customer Rating</p>
+
+            </div>
+
+          </div>
+
+          <div className="col-md-3 mb-4">
+
+            <div className="card shadow border-0 h-100 p-4">
+
+              <h1>🚀</h1>
+
+              <h2 className="fw-bold text-danger">
+                24×7
+              </h2>
+
+              <p>Support</p>
+
+            </div>
+
+          </div>
+
         </div>
 
       </div>
 
       {/* Categories */}
 
-      <div className="mt-5">
+      <div className="container pb-5">
 
-        <h2 className="text-center mb-4">
+        <h2 className="text-center fw-bold mb-5">
+
           📖 Popular Categories
+
         </h2>
 
         <div className="row">
 
-          {[
-            "💻 C Programming",
-            "🐍 Python",
-            "☕ Java",
-            "📊 Data Structures",
-            "🗄️ DBMS",
-            "📈 DMDW",
-            "🤖 Artificial Intelligence",
-            "🧠 Machine Learning",
-            "🔥 Deep Learning",
-            "💬 Prompt Engineering",
-            "🌐 IoT",
-            "🦾 Robotics",
-          ].map((category, index) => (
-            <div className="col-md-3 mb-3" key={index}>
-              <div className="card shadow text-center h-100">
-                <div className="card-body">
-                  <h5>{category}</h5>
+          {categories.map((cat, index) => (
+
+            <div
+              className="col-lg-3 col-md-4 col-sm-6 mb-4"
+              key={index}
+            >
+
+              <div
+                className="card border-0 shadow h-100"
+                style={{
+                  transition: ".3s",
+                  cursor: "pointer",
+                }}
+              >
+
+                <div className="card-body text-center">
+
+                  <h5>{cat}</h5>
+
                 </div>
+
               </div>
+
             </div>
+
           ))}
 
         </div>
 
       </div>
+            {/* ================= WHY CHOOSE US ================= */}
 
-      {/* Why Choose Us */}
+      <section className="container py-5">
 
-      <div className="mt-5">
-
-        <h2 className="text-center mb-4">
+        <h2 className="text-center fw-bold mb-5">
           ⭐ Why Choose Our Book Store?
         </h2>
 
         <div className="row">
 
-          <div className="col-md-4 mb-3">
-            <div className="card shadow p-4 text-center h-100">
+          <div className="col-md-4 mb-4">
+            <div className="card shadow border-0 h-100 text-center p-4">
               <h1>📚</h1>
-
-              <h4>Huge Collection</h4>
-
-              <p>
-                Programming, AI, ML, Robotics,
-                IoT, DSA and Engineering Books.
+              <h4 className="mt-3">Huge Collection</h4>
+              <p className="text-muted">
+                Find Programming, AI, ML, Robotics, IoT and Engineering books in one place.
               </p>
             </div>
           </div>
 
-          <div className="col-md-4 mb-3">
-            <div className="card shadow p-4 text-center h-100">
-              <h1>🚀</h1>
-
-              <h4>Fast Delivery</h4>
-
-              <p>
-                Easy ordering experience with
-                secure checkout.
+          <div className="col-md-4 mb-4">
+            <div className="card shadow border-0 h-100 text-center p-4">
+              <h1>🚚</h1>
+              <h4 className="mt-3">Fast Delivery</h4>
+              <p className="text-muted">
+                Quick and secure delivery with smooth ordering experience.
               </p>
             </div>
           </div>
 
-          <div className="col-md-4 mb-3">
-            <div className="card shadow p-4 text-center h-100">
-              <h1>🏆</h1>
-
-              <h4>Trusted Authors</h4>
-
-              <p>
-                Books written by world-famous
-                authors and publishers.
+          <div className="col-md-4 mb-4">
+            <div className="card shadow border-0 h-100 text-center p-4">
+              <h1>💯</h1>
+              <h4 className="mt-3">Trusted Quality</h4>
+              <p className="text-muted">
+                Best books from popular authors for students and professionals.
               </p>
             </div>
           </div>
 
         </div>
 
-      </div>
+      </section>
 
-      {/* CTA */}
+      {/* ================= TESTIMONIALS ================= */}
 
-      <div className="bg-primary text-white text-center rounded p-5 mt-5 shadow">
+      <section className="container py-5">
 
-        <h2>Ready to Start Learning?</h2>
+        <h2 className="text-center fw-bold mb-5">
+          ❤️ What Our Students Say
+        </h2>
 
-        <p className="mt-3">
-          Browse hundreds of books and improve your programming skills.
+        <div className="row">
+
+          {testimonials.map((student, index) => (
+
+            <div className="col-md-4 mb-4" key={index}>
+
+              <div className="card shadow border-0 h-100 text-center p-4">
+
+                <img
+                  src={student.image}
+                  alt={student.name}
+                  className="rounded-circle mx-auto mb-3"
+                  width="90"
+                  height="90"
+                />
+
+                <h5>{student.name}</h5>
+
+                <div className="text-warning mb-2">
+                  ⭐⭐⭐⭐⭐
+                </div>
+
+                <p className="text-muted">
+                  "{student.review}"
+                </p>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* ================= QUOTE ================= */}
+
+      <section
+        className="py-5 text-center text-white"
+        style={{
+          background:
+            "linear-gradient(135deg,#0d6efd,#6f42c1)",
+        }}
+      >
+
+        <div className="container">
+
+          <h2 className="fw-bold">
+            📖 "Books are a uniquely portable magic."
+          </h2>
+
+          <p className="mt-3 fs-5">
+            Reading today builds the knowledge that shapes tomorrow.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* ================= CTA ================= */}
+
+      <section className="container py-5 text-center">
+
+        <h2 className="fw-bold">
+          🚀 Ready to Start Your Learning Journey?
+        </h2>
+
+        <p className="text-muted fs-5 mt-3">
+          Explore hundreds of Engineering and Computer Science books.
         </p>
 
         <Link
           to="/books"
-          className="btn btn-light btn-lg"
+          className="btn btn-primary btn-lg mt-3 px-5"
         >
-          Browse Now
+          Browse Books
         </Link>
 
-      </div>
+      </section>
 
-      {/* Footer */}
+      {/* ================= FOOTER STATS ================= */}
 
-      <div className="bg-dark text-white text-center rounded mt-5 p-4">
+      <section className="container pb-5">
 
-        <h3>📚 Online Book Store</h3>
+        <div className="row text-center">
 
-        <p>
-          Your One Stop Destination for Engineering,
-          Programming and AI Books.
-        </p>
+          <div className="col-md-3 mb-4">
+            <h2 className="text-primary fw-bold">15+</h2>
+            <p>Book Categories</p>
+          </div>
 
-        <hr className="bg-light" />
+          <div className="col-md-3 mb-4">
+            <h2 className="text-success fw-bold">100+</h2>
+            <p>Books Available</p>
+          </div>
 
-        <p>
-          © 2026 Online Book Store | Developed by Keerthi
-        </p>
+          <div className="col-md-3 mb-4">
+            <h2 className="text-danger fw-bold">500+</h2>
+            <p>Happy Students</p>
+          </div>
 
-      </div>
+          <div className="col-md-3 mb-4">
+            <h2 className="text-warning fw-bold">4.9★</h2>
+            <p>Average Rating</p>
+          </div>
+
+        </div>
+
+      </section>
 
     </div>
   );

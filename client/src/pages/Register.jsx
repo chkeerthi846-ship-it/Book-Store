@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import API from "../services/api";
+import "../styles/auth.css";
 
 function Register() {
   const navigate = useNavigate();
@@ -8,8 +9,13 @@ function Register() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
+    age: "",
+    gender: "",
     password: "",
   });
+
+  const { name, email, phone, age, gender, password } = formData;
 
   const handleChange = (e) => {
     setFormData({
@@ -24,7 +30,7 @@ function Register() {
     try {
       await API.post("/auth/register", formData);
 
-      alert("Registration Successful");
+      alert("Registration Successful!");
 
       navigate("/login");
     } catch (err) {
@@ -33,40 +39,126 @@ function Register() {
   };
 
   return (
-    <div className="container mt-5" style={{ maxWidth: "450px" }}>
-      <h2 className="mb-4">Register</h2>
+    <div className="page-bg d-flex justify-content-center align-items-center">
 
-      <form onSubmit={handleSubmit}>
+      <div className="glass-card" style={{ width: "500px" }}>
 
-        <input
-          className="form-control mb-3"
-          type="text"
-          name="name"
-          placeholder="Name"
-          onChange={handleChange}
-        />
+        <h2 className="text-center page-title mb-4">
+          📚 Create Account
+        </h2>
 
-        <input
-          className="form-control mb-3"
-          type="email"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-        />
+        <form onSubmit={handleSubmit}>
 
-        <input
-          className="form-control mb-3"
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-        />
+          <div className="mb-3">
+            <label className="fw-bold">Full Name</label>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter Full Name"
+              name="name"
+              value={name}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-        <button className="btn btn-success w-100">
-          Register
-        </button>
+          <div className="mb-3">
+            <label className="fw-bold">Email</label>
+            <input
+              type="email"
+              className="form-control"
+              placeholder="Enter Email"
+              name="email"
+              value={email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-      </form>
+          <div className="mb-3">
+            <label className="fw-bold">Phone Number</label>
+            <input
+              type="tel"
+              className="form-control"
+              placeholder="Enter Phone Number"
+              name="phone"
+              value={phone}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="row">
+
+            <div className="col-md-6 mb-3">
+              <label className="fw-bold">Age</label>
+              <input
+                type="number"
+                className="form-control"
+                placeholder="Age"
+                name="age"
+                value={age}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="col-md-6 mb-3">
+              <label className="fw-bold">Gender</label>
+
+              <select
+                className="form-select"
+                name="gender"
+                value={gender}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+
+            </div>
+
+          </div>
+
+          <div className="mb-4">
+            <label className="fw-bold">Password</label>
+            <input
+              type="password"
+              className="form-control"
+              placeholder="Enter Password"
+              name="password"
+              value={password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn btn-success w-100"
+          >
+            Register
+          </button>
+
+        </form>
+
+        <p className="text-center mt-4">
+
+          Already have an account?
+
+          <Link
+            to="/login"
+            className="text-decoration-none fw-bold ms-2"
+          >
+            Login
+          </Link>
+
+        </p>
+
+      </div>
+
     </div>
   );
 }

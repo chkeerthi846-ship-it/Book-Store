@@ -11,7 +11,6 @@ const placeOrder = async (req, res) => {
       user: req.user.id,
     }).populate("book");
 
-    // Check if cart is empty
     if (cartItems.length === 0) {
       return res.status(400).json({
         message: "Your cart is empty",
@@ -38,7 +37,7 @@ const placeOrder = async (req, res) => {
       totalAmount,
     });
 
-    // Clear cart after placing order
+    // Clear user's cart
     await Cart.deleteMany({
       user: req.user.id,
     });
@@ -47,7 +46,10 @@ const placeOrder = async (req, res) => {
       message: "Order Placed Successfully",
       order,
     });
+
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
       message: error.message,
     });
@@ -66,7 +68,10 @@ const getMyOrders = async (req, res) => {
       .sort({ createdAt: -1 });
 
     res.status(200).json(orders);
+
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
       message: error.message,
     });
@@ -78,7 +83,8 @@ const getMyOrders = async (req, res) => {
 // =======================
 const getOrderById = async (req, res) => {
   try {
-    const order = await Order.findById(req.params.id).populate("items.book");
+    const order = await Order.findById(req.params.id)
+      .populate("items.book");
 
     if (!order) {
       return res.status(404).json({
@@ -87,13 +93,19 @@ const getOrderById = async (req, res) => {
     }
 
     res.status(200).json(order);
+
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
       message: error.message,
     });
   }
 };
 
+// =======================
+// Export Controllers
+// =======================
 module.exports = {
   placeOrder,
   getMyOrders,
